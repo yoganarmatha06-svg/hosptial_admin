@@ -15,6 +15,18 @@ export default function AdminLayout() {
   });
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Lock body scroll when mobile sidebar drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth > 1024) {

@@ -243,6 +243,7 @@
 @media (max-width: 768px) {
   .navbar {
     padding: 0 16px;
+    height: 66px;
   }
 
   .navbar-desktop-btn {
@@ -251,6 +252,13 @@
 
   .navbar-mobile-btn {
     display: inline-flex;
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar-page-title {
+    font-size: 18px;
+    font-weight: 700;
   }
 
   .navbar-profile-info {
@@ -262,8 +270,59 @@
     border-radius: 50%;
   }
 
+  .navbar-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navbar-icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
   .navbar-dropdown {
-    width: 260px;
-    right: -44px;
+    width: min(340px, calc(100vw - 24px));
+    right: -8px;
+  }
+
+  .dropdown-header-title {
+    font-size: 15.5px;
+  }
+
+  .dropdown-item {
+    font-size: 14.5px;
+    padding: 11px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 14px;
+    height: 64px;
+    gap: 10px;
+  }
+
+  .navbar-left {
+    gap: 12px;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .navbar-breadcrumb {
+    display: none;
+  }
+
+  .navbar-page-title {
+    font-size: 17px;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar-page-title {
+    max-width: 150px;
+    font-size: 15.5px;
   }
 }

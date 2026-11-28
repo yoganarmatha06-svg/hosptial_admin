@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   Activity,
   BarChart3,
@@ -17,13 +17,14 @@ const MENU_ITEMS = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
   { label: 'Doctors', path: '/doctors', icon: Stethoscope },
   { label: 'Staff', path: '/staff', icon: Users },
-  { label: 'Appointment Management', path: '/appointments', icon: CalendarCheck },
+  { label: 'Appointments', path: '/appointments', icon: CalendarCheck },
   { label: 'Reports', path: '/reports', icon: BarChart3 },
   { label: 'Settings', path: '/settings', icon: Settings },
 ];
 
 export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const { settings } = useHospital();
+  const location = useLocation();
 
   return (
     <>
@@ -81,9 +82,14 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
                 end={item.path === '/'}
                 onClick={onCloseMobile}
                 title={collapsed ? item.label : undefined}
-                className={({ isActive }) =>
-                  `sidebar-link ${isActive ? 'active' : ''}`
-                }
+                className={({ isActive }) => {
+                  const isStaffParentActive =
+                    item.path === '/staff' &&
+                    location.pathname.startsWith('/attendance');
+                  return `sidebar-link ${
+                    isActive || isStaffParentActive ? 'active' : ''
+                  }`;
+                }}
               >
                 <Icon size={19} className="sidebar-link-icon" />
                 <span className="sidebar-link-label">{item.label}</span>

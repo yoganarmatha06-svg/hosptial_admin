@@ -221,8 +221,12 @@
 
 @media (max-width: 768px) {
   .sidebar {
-    width: var(--sidebar-width);
+    width: min(340px, 88vw);
+    max-width: 360px;
     transform: translateX(-100%);
+    z-index: 999;
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow: 4px 0 28px rgba(15, 23, 42, 0.4);
   }
 
   .sidebar.mobile-open {
@@ -230,12 +234,12 @@
   }
 
   .sidebar.collapsed {
-    width: var(--sidebar-width);
+    width: min(340px, 88vw);
   }
 
   .sidebar.collapsed .sidebar-brand {
     justify-content: space-between;
-    padding: 0 18px;
+    padding: 0 20px;
   }
 
   .sidebar.collapsed .sidebar-brand-text,
@@ -246,19 +250,66 @@
 
   .sidebar.collapsed .sidebar-link {
     justify-content: flex-start;
-    padding: 11px 14px;
+    padding: 13px 16px;
+  }
+
+  .sidebar-brand-name {
+    font-size: 19px;
+  }
+
+  .sidebar-brand-subtitle {
+    font-size: 13px;
+  }
+
+  .sidebar-section-title {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 0 16px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-link {
+    min-height: 50px;
+    padding: 13px 18px;
+    font-size: 16px;
+    gap: 12px;
+  }
+
+  .sidebar-link-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .sidebar-link-badge {
+    font-size: 12.5px;
+    padding: 2px 8px;
+  }
+
+  .sidebar-help-card {
+    padding: 16px;
+  }
+
+  .sidebar-help-title {
+    font-size: 14.5px;
+  }
+
+  .sidebar-help-desc {
+    font-size: 13px;
   }
 
   .sidebar-mobile-close {
     display: inline-flex;
+    width: 42px;
+    height: 42px;
   }
 
   .sidebar-backdrop.visible {
     display: block;
     position: fixed;
     inset: 0;
-    background-color: rgba(15, 23, 42, 0.48);
-    z-index: 850;
-    animation: fadeIn 0.18s ease-out;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 990;
+    animation: fadeIn 0.2s ease-out;
   }
 }

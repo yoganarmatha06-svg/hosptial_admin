@@ -360,23 +360,124 @@
 }
 
 @media (max-width: 768px) {
+  .reports-page {
+    gap: 18px;
+  }
+
   .reports-filter-card {
     flex-direction: column;
     align-items: stretch;
+    padding: 16px;
+    gap: 14px;
   }
 
   .reports-filter-group {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
 
   .date-pill-group {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px;
+    gap: 6px;
+  }
+
+  .date-pill-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .date-pill-btn {
+    padding: 8px 14px;
+    font-size: 13.5px;
+    flex-shrink: 0;
+    min-height: 40px;
+    font-weight: 600;
   }
 
   .custom-date-inputs {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+  }
+
+  .reports-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .reports-summary-card {
+    padding: 16px;
+  }
+
+  .reports-summary-val {
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .reports-summary-label {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .reports-summary-sub {
+    font-size: 12.5px;
+  }
+
+  .reports-charts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .reports-chart-card {
+    padding: 16px;
+  }
+
+  .reports-chart-title {
+    font-size: 17.5px;
+  }
+
+  .reports-chart-subtitle {
+    font-size: 13.5px;
+  }
+
+  .department-bar-meta {
+    font-size: 13.5px;
+  }
+
+  .department-bar-sub {
+    font-size: 12.5px;
+  }
+
+  .report-modal-stat-value {
+    font-size: 20px;
+  }
+
+  .report-modal-stat-label {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-filter-card {
+    padding: 14px;
+  }
+
+  .reports-summary-val {
+    font-size: 24px;
+  }
+
+  .date-pill-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .reports-summary-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -539,21 +539,129 @@
 }
 
 @media (max-width: 640px) {
+  .cal-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .cal-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cal-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cal-select {
+    flex: 1;
+    min-width: 100px;
+    font-size: 14.5px;
+    padding: 8px 12px;
+    min-height: 42px;
+  }
+
+  .cal-today-btn {
+    padding: 8px 14px;
+    font-size: 13.5px;
+    min-height: 42px;
+    font-weight: 600;
+  }
+
   .cal-stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cal-stat-pill {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .cal-stat-value {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .cal-stat-label {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .cal-legend-bar {
+    padding: 10px 12px;
+    gap: 10px 14px;
+    font-size: 12.5px;
+  }
+
+  .cal-grid-wrapper {
+    padding: 10px 8px;
+  }
+
+  .cal-grid-header,
+  .cal-grid-body {
+    min-width: 320px;
+    gap: 5px;
+  }
+
+  .cal-day-col-title {
+    font-size: 12px;
+    padding: 6px 0;
+    font-weight: 700;
   }
 
   .cal-cell {
     min-height: 74px;
-    padding: 6px;
+    padding: 5px 4px;
+    border-radius: 8px;
+  }
+
+  .cal-cell-num {
+    font-size: 14px;
+    font-weight: 700;
   }
 
   .cal-cell-status-pill {
-    font-size: 9.5px;
-    padding: 1px 4px;
+    font-size: 10.5px;
+    padding: 2px 4px;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+
+  .cal-cell-hours {
+    font-size: 10px;
+    font-weight: 600;
   }
 
   .cal-cell-time {
     display: none;
+  }
+
+  .attendance-view-toggle {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+  }
+
+  .attendance-view-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 13.5px;
+    padding: 9px 10px;
+    text-align: center;
+    min-height: 42px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 360px) {
+  .cal-stats-grid {
+    grid-template-columns: 1fr;
   }
 }
