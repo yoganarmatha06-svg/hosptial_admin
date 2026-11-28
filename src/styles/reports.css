@@ -1,0 +1,382 @@
+/* Reports Page Styling */
+
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Date Filter Toolbar */
+.reports-filter-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.reports-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reports-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.date-pill-group {
+  display: flex;
+  align-items: center;
+  background-color: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.date-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.date-pill-btn:hover {
+  color: var(--text);
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.date-pill-btn.active {
+  background-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(51, 75, 104, 0.25);
+}
+
+.custom-date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+}
+
+.custom-date-input {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  color: var(--text);
+  background-color: #ffffff;
+  outline: none;
+}
+
+.custom-date-input:focus {
+  border-color: var(--primary);
+}
+
+.custom-date-sep {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.date-range-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: rgba(51, 75, 104, 0.08);
+  border: 1px solid rgba(51, 75, 104, 0.16);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* Reports Table Elements */
+.report-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.report-icon-box.patients {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.report-icon-box.appointments {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.report-icon-box.doctors {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+}
+
+.report-icon-box.revenue {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.report-icon-box.attendance {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.report-name-primary {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.report-name-secondary {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.report-count-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.report-count-chip.revenue {
+  background-color: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.report-actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Minimalist Department Chart */
+.reports-chart-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.reports-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reports-chart-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reports-chart-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.department-bars-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.department-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.department-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.department-bar-sub {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.department-bar-track {
+  height: 8px;
+  background-color: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.department-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #334b68 0%, #526e8d 100%);
+  transition: width 0.4s ease-in-out;
+}
+
+/* Report Detail Modal */
+.report-modal-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.report-modal-stat-pill {
+  background-color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.report-modal-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.report-modal-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Print Specific Layout */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+
+  .sidebar,
+  .navbar,
+  .page-header-actions,
+  .reports-filter-card,
+  .table-actions,
+  .report-actions-cell,
+  .btn,
+  .modal-backdrop,
+  .modal-dialog {
+    display: none !important;
+  }
+
+  .admin-layout,
+  .admin-main,
+  .admin-content,
+  .page-container,
+  .reports-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .data-table-card,
+  .reports-chart-card,
+  .stat-card {
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 16px !important;
+  }
+
+  .print-header {
+    display: block !important;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #334b68;
+  }
+
+  .print-header h1 {
+    font-size: 18pt;
+    margin: 0 0 4px 0;
+    color: #334b68;
+  }
+
+  .print-header p {
+    font-size: 10pt;
+    color: #666666;
+    margin: 0;
+  }
+}
+
+.print-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .reports-filter-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reports-filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .date-pill-group {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .custom-date-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
