@@ -4,7 +4,6 @@ import {
   Calendar,
   CalendarCheck,
   CheckCircle2,
-  Clock,
   DollarSign,
   Download,
   Eye,
@@ -13,9 +12,7 @@ import {
   Printer,
   Stethoscope,
   TrendingUp,
-  UserCheck,
   Users,
-  XCircle,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import StatCard from '../components/StatCard';
@@ -30,7 +27,6 @@ import {
   getTodayISO,
 } from '../utils/storage';
 import '../styles/reports.css';
-import '../styles/attendance.css';
 import '../styles/pages.css';
 
 // Helper to calculate date ranges
@@ -103,7 +99,7 @@ function downloadCSV(filename, rows) {
 }
 
 export default function Reports() {
-  const { appointments, doctors, patients, staff, attendance, settings, showToast } = useHospital();
+  const { appointments, doctors, patients, settings, showToast } = useHospital();
   const todayISO = getTodayISO();
 
   // Date Filter State
@@ -165,98 +161,6 @@ export default function Reports() {
       return apt.date >= start && apt.date <= end;
     });
   }, [appointments, activeDateRange]);
-
-  // Filter attendance records within active date range
-  const filteredAttendance = useMemo(() => {
-    const { start, end } = activeDateRange;
-    return attendance.filter((rec) => {
-      if (!rec.date) return false;
-      return rec.date >= start && rec.date <= end;
-    });
-  }, [attendance, activeDateRange]);
-
-  // Attendance metrics calculation
-  const attendanceMetrics = useMemo(() => {
-    const workingDaysSet = new Set(filteredAttendance.map((r) => r.date));
-    const totalWorkingDays = workingDaysSet.size || 1;
-
-    let presentDays = 0;
-    let absentDays = 0;
-    let leaveDays = 0;
-    let lateDays = 0;
-    let halfDays = 0;
-
-    filteredAttendance.forEach((r) => {
-      if (r.status === 'Present') presentDays += 1;
-      else if (r.status === 'Absent') absentDays += 1;
-      else if (r.status === 'Leave') leaveDays += 1;
-      else if (r.status === 'Late') lateDays += 1;
-      else if (r.status === 'Half Day') halfDays += 1;
-    });
-
-    const totalLogged = filteredAttendance.length;
-    const effectivePresent = presentDays + lateDays + halfDays * 0.5;
-    const attendancePercentage =
-      totalLogged > 0
-        ? `${((effectivePresent / totalLogged) * 100).toFixed(1)}%`
-        : '100.0%';
-
-    return {
-      totalWorkingDays,
-      presentDays,
-      absentDays,
-      leaveDays,
-      lateDays,
-      halfDays,
-      totalLogged,
-      attendancePercentage,
-    };
-  }, [filteredAttendance]);
-
-  // Monthly Staff-wise Attendance Summary
-  const monthlyStaffAttendanceSummary = useMemo(() => {
-    return staff.map((member) => {
-      const records = filteredAttendance.filter(
-        (r) =>
-          r.staffId === member.id ||
-          r.staffName.toLowerCase().trim() === member.name.toLowerCase().trim()
-      );
-      let present = 0;
-      let absent = 0;
-      let leave = 0;
-      let late = 0;
-      let half = 0;
-
-      records.forEach((r) => {
-        if (r.status === 'Present') present += 1;
-        else if (r.status === 'Absent') absent += 1;
-        else if (r.status === 'Leave') leave += 1;
-        else if (r.status === 'Late') late += 1;
-        else if (r.status === 'Half Day') half += 1;
-      });
-
-      const total = records.length;
-      const rate =
-        total > 0
-          ? Math.round(((present + late + half * 0.5) / total) * 100)
-          : 100;
-
-      return {
-        id: member.id,
-        name: member.name,
-        department: member.department || 'General',
-        designation: member.designation || 'Staff',
-        profileImage: member.profileImage || '',
-        presentDays: present,
-        absentDays: absent,
-        leaveDays: leave,
-        lateDays: late,
-        halfDays: half,
-        totalLogged: total,
-        percentage: rate,
-      };
-    });
-  }, [staff, filteredAttendance]);
 
   // Calculate Revenue from filtered appointments
   const revenueMetrics = useMemo(() => {
@@ -463,29 +367,6 @@ export default function Reports() {
             'Collected Revenue (₹)': formatCurrency(dept.revenue),
           })),
       },
-      {
-        id: 'attendance',
-        name: 'Staff Attendance Report',
-        description: 'Employee shift presences, punctuality logs, leave balances, and working hours compliance',
-        totalCount: `${attendanceMetrics.attendancePercentage} Rate`,
-        date: activeDateRange.label,
-        icon: UserCheck,
-        iconClass: 'attendance',
-        recordsCount: filteredAttendance.length,
-        getData: () =>
-          monthlyStaffAttendanceSummary.map((item) => ({
-            'Staff ID': item.id,
-            'Staff Name': item.name,
-            Department: item.department,
-            'Present Days': item.presentDays,
-            'Absent Days': item.absentDays,
-            'Leave Days': item.leaveDays,
-            'Late Days': item.lateDays,
-            'Half Days': item.halfDays,
-            'Total Logged Days': item.totalLogged,
-            'Attendance Rate': `${item.percentage}%`,
-          })),
-      },
     ];
   }, [
     uniquePatientsList,
@@ -495,9 +376,6 @@ export default function Reports() {
     doctorPerformanceList,
     revenueMetrics,
     departmentStats.list,
-    attendanceMetrics,
-    filteredAttendance.length,
-    monthlyStaffAttendanceSummary,
   ]);
 
   // Filtered reports list for live search
@@ -829,155 +707,7 @@ export default function Reports() {
         </div>
       </div>
 
-      {/* 5. Staff Attendance Report Section */}
-      <div className="reports-chart-card">
-        <div className="reports-card-header">
-          <div>
-            <h3 className="reports-card-title">Staff Attendance Report</h3>
-            <p className="reports-card-subtitle">
-              Monthly Staff-wise Attendance Summary & Compliance ({activeDateRange.label})
-            </p>
-          </div>
-          <div className="reports-card-actions">
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={handlePrint}
-            >
-              <Printer size={14} />
-              <span>Print / PDF</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={() => {
-                const attReport = reportsList.find((r) => r.id === 'attendance');
-                if (attReport) handleExportCSV(attReport);
-              }}
-            >
-              <FileSpreadsheet size={14} />
-              <span>Export Excel</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Attendance Summary Cards */}
-        <div className="stat-cards-grid" style={{ marginBottom: '20px' }}>
-          <StatCard
-            title="Total Working Days"
-            value={attendanceMetrics.totalWorkingDays}
-            trend="Active shifts"
-            icon={Calendar}
-            tone="slate"
-          />
-          <StatCard
-            title="Present Days"
-            value={attendanceMetrics.presentDays}
-            trend={`${attendanceMetrics.lateDays} marked late`}
-            trendPositive
-            icon={UserCheck}
-            tone="emerald"
-          />
-          <StatCard
-            title="Absent Days"
-            value={attendanceMetrics.absentDays}
-            trend="Unexcused"
-            icon={XCircle}
-            tone="rose"
-          />
-          <StatCard
-            title="Leave Days"
-            value={attendanceMetrics.leaveDays}
-            trend={`${attendanceMetrics.halfDays} half-day`}
-            icon={Clock}
-            tone="amber"
-          />
-          <StatCard
-            title="Attendance Rate"
-            value={attendanceMetrics.attendancePercentage}
-            trend="Punctuality score"
-            trendPositive
-            icon={TrendingUp}
-            tone="sky"
-          />
-        </div>
-
-        {/* Monthly Staff-wise Attendance Summary Table */}
-        <DataTable
-          columns={[
-            {
-              key: 'staff',
-              label: 'Staff Member',
-              render: (r) => (
-                <div className="table-entity-cell">
-                  <Avatar src={r.profileImage} name={r.name} />
-                  <div>
-                    <div className="table-entity-name">{r.name}</div>
-                    <div className="table-entity-sub">{r.id}</div>
-                  </div>
-                </div>
-              ),
-            },
-            { key: 'department', label: 'Department' },
-            {
-              key: 'presentDays',
-              label: 'Present Days',
-              render: (r) => <strong style={{ color: '#059669' }}>{r.presentDays}</strong>,
-            },
-            {
-              key: 'absentDays',
-              label: 'Absent Days',
-              render: (r) => (
-                <span style={{ color: r.absentDays > 0 ? '#dc2626' : 'var(--text-muted)' }}>
-                  {r.absentDays}
-                </span>
-              ),
-            },
-            {
-              key: 'leaveDays',
-              label: 'Leave Days',
-              render: (r) => (
-                <span style={{ color: r.leaveDays > 0 ? '#d97706' : 'var(--text-muted)' }}>
-                  {r.leaveDays}
-                </span>
-              ),
-            },
-            {
-              key: 'lateDays',
-              label: 'Late Days',
-              render: (r) => (
-                <span style={{ color: r.lateDays > 0 ? '#ea580c' : 'var(--text-muted)' }}>
-                  {r.lateDays}
-                </span>
-              ),
-            },
-            {
-              key: 'percentage',
-              label: 'Attendance %',
-              render: (r) => (
-                <div className="attendance-rate-pill">
-                  <div className="attendance-rate-track">
-                    <div
-                      className={`attendance-rate-fill ${
-                        r.percentage < 70 ? 'danger' : r.percentage < 85 ? 'warning' : ''
-                      }`}
-                      style={{ width: `${r.percentage}%` }}
-                    />
-                  </div>
-                  <span>{r.percentage}%</span>
-                </div>
-              ),
-            },
-          ]}
-          data={monthlyStaffAttendanceSummary}
-          rowKey="id"
-          emptyTitle="No staff attendance summary"
-          emptyMessage="No attendance logs found for the selected time period."
-          minWidth="720px"
-        />
-      </div>
-
-      {/* 6. View Report Detail Modal */}
+      {/* 5. View Report Detail Modal */}
       <Modal
         isOpen={Boolean(activeModalReport)}
         onClose={() => setViewingReportId(null)}
@@ -1099,51 +829,6 @@ export default function Reports() {
                 data={departmentStats.list}
                 rowKey="department"
                 minWidth="500px"
-              />
-            )}
-
-            {activeModalReport.id === 'attendance' && (
-              <DataTable
-                columns={[
-                  {
-                    key: 'staff',
-                    label: 'Staff Member',
-                    render: (r) => (
-                      <div className="table-entity-cell">
-                        <Avatar src={r.profileImage} name={r.name} />
-                        <div>
-                          <div className="table-entity-name">{r.name}</div>
-                          <div className="table-entity-sub">{r.id}</div>
-                        </div>
-                      </div>
-                    ),
-                  },
-                  { key: 'department', label: 'Department' },
-                  { key: 'presentDays', label: 'Present', render: (r) => `${r.presentDays}d` },
-                  { key: 'absentDays', label: 'Absent', render: (r) => `${r.absentDays}d` },
-                  { key: 'leaveDays', label: 'Leave', render: (r) => `${r.leaveDays}d` },
-                  { key: 'lateDays', label: 'Late', render: (r) => `${r.lateDays}d` },
-                  {
-                    key: 'percentage',
-                    label: 'Attendance Rate',
-                    render: (r) => (
-                      <div className="attendance-rate-pill">
-                        <div className="attendance-rate-track">
-                          <div
-                            className={`attendance-rate-fill ${
-                              r.percentage < 70 ? 'danger' : r.percentage < 85 ? 'warning' : ''
-                            }`}
-                            style={{ width: `${r.percentage}%` }}
-                          />
-                        </div>
-                        <span>{r.percentage}%</span>
-                      </div>
-                    ),
-                  },
-                ]}
-                data={monthlyStaffAttendanceSummary}
-                rowKey="id"
-                minWidth="650px"
               />
             )}
           </div>

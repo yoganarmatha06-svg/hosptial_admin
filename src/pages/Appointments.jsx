@@ -651,7 +651,7 @@ export default function Appointments() {
               name="gender"
               value={activeFormState.gender ?? 'Male'}
               onChange={handleFieldChange}
-              options={['Male', 'Female', 'Other']}
+              options={['Male', 'Female']}
               required
               error={formErrors.gender}
             />
