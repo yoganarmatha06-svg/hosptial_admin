@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Bell, Calendar, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Bell, Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useHospital } from '../utils/useHospital';
-import { getInitials, getTodayISO } from '../utils/storage';
+import { getTodayISO } from '../utils/storage';
 import '../styles/navbar.css';
 
 const PAGE_TITLES = {
@@ -22,7 +22,7 @@ export default function Navbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { settings, appointments } = useHospital();
+  const { appointments } = useHospital();
   const [notifOpen, setNotifOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -31,13 +31,6 @@ export default function Navbar({
   const todayPending = appointments.filter(
     (apt) => apt.date === todayISO && (apt.status === 'Pending' || apt.status === 'Confirmed')
   );
-
-  const formattedDate = new Date().toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
 
   useEffect(() => {
     const handleOutside = (event) => {
@@ -78,11 +71,6 @@ export default function Navbar({
       </div>
 
       <div className="navbar-right">
-        <div className="navbar-date-pill">
-          <Calendar size={14} />
-          <span>{formattedDate}</span>
-        </div>
-
         <div className="navbar-notif-wrap" ref={dropdownRef}>
           <button
             type="button"
@@ -130,25 +118,6 @@ export default function Navbar({
             </div>
           )}
         </div>
-
-        <button
-          type="button"
-          className="navbar-profile"
-          onClick={() => navigate('/settings')}
-          title="Open Settings"
-        >
-          <div className="navbar-avatar">
-            {settings.adminProfileImage ? (
-              <img src={settings.adminProfileImage} alt={settings.adminName} />
-            ) : (
-              getInitials(settings.adminName)
-            )}
-          </div>
-          <div className="navbar-profile-info">
-            <span className="navbar-profile-name">{settings.adminName}</span>
-            <span className="navbar-profile-role">{settings.adminRole}</span>
-          </div>
-        </button>
       </div>
     </header>
   );
